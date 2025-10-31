@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brunico's Store - Streetwear Autêntico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-text">BRUNICO'S</div>
+                    <div class="logo-subtitle">STORE 2024</div>
+                </a>
+                
+                <div class="mobile-menu">☰</div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="produtos.html">Produtos</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li class="cart-icon">
+                            <a href="carrinho.html">🛒 <span class="cart-count">0</span></a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>STREETWEAR AUTÊNTICO</h1>
+            <p>Descubra as últimas tendências do streetwear com qualidade e estilo na Brunico's Store</p>
+            <a href="produtos.html" class="btn">Ver Coleção</a>
+        </div>
+    </section>
+
+    <!-- Produtos em Destaque -->
+    <section id="destaques">
+        <div class="container">
+            <div class="section-title">
+                <h2>Destaques da Semana</h2>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Produto 1 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/produto1.png" alt="Camiseta Street">
+                    </div>
+                    <div class="product-info">
+                        <h3>Camiseta Oversized</h3>
+                        <p class="product-price">R$ 89,90</p>
+                        <button class="add-to-cart" onclick="adicionarAoCarrinho({
+                            id: 1,
+                            nome: 'Camiseta Oversized',
+                            preco: 89.90,
+                            imagem: 'images/produto1.png'
+                        })">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+                
+                <!-- Produto 2 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/produto2.png" alt="Moletom Street">
+                    </div>
+                    <div class="product-info">
+                        <h3>Moletom Capuz</h3>
+                        <p class="product-price">R$ 159,90</p>
+                        <button class="add-to-cart" onclick="adicionarAoCarrinho({
+                            id: 2,
+                            nome: 'Moletom Capuz',
+                            preco: 159.90,
+                            imagem: 'images/produto2.png'
+                        })">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+                
+                <!-- Produto 3 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/produto3.png" alt="Calça Jogger">
+                    </div>
+                    <div class="product-info">
+                        <h3>Calça Jogger</h3>
+                        <p class="product-price">R$ 129,90</p>
+                        <button class="add-to-cart" onclick="adicionarAoCarrinho({
+                            id: 3,
+                            nome: 'Calça Jogger',
+                            preco: 129.90,
+                            imagem: 'images/produto3.png'
+                        })">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="produtos.html" class="btn btn-outline">Ver Todos os Produtos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Fique por Dentro</h2>
+                <p>Cadastre-se para receber lançamentos exclusivos e promoções</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Seu melhor e-mail" required>
+                    <button type="submit" class="btn">Cadastrar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Brunico's Store</h3>
+                    <p>Streetwear autêntico e de qualidade. Expressão através da moda urbana.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="produtos.html">Produtos</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <p>📞 (11) 9999-9999</p>
+                    <p>✉️ contato@brunicostore.com</p>
+                    <p>📍 São Paulo - SP</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 Brunico's Store. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Função temporária para o newsletter até carregar o script.js completo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Newsletter form
+            const newsletterForm = document.getElementById('newsletterForm');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    alert(`Obrigado por se cadastrar! Enviaremos nossas promoções para: ${email}`);
+                    this.reset();
+                });
+            }
+        });
+
+        // Função temporária para adicionar ao carrinho
+        function adicionarAoCarrinho(produto) {
+            let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            
+            const itemExistente = carrinho.find(item => item.id === produto.id);
+            
+            if (itemExistente) {
+                itemExistente.quantidade++;
+            } else {
+                carrinho.push({
+                    ...produto,
+                    quantidade: 1
+                });
+            }
+            
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            
+            // Atualizar contador
+            const cartCount = document.querySelector('.cart-count');
+            if (cartCount) {
+                const totalItens = carrinho.reduce((total, item) => total + item.quantidade, 0);
+                cartCount.textContent = totalItens;
+            }
+            
+            // Feedback visual
+            if (event && event.target) {
+                const botao = event.target;
+                const textoOriginal = botao.textContent;
+                botao.textContent = 'Adicionado!';
+                botao.style.backgroundColor = '#00FF88';
+                botao.style.color = '#1A1A1A';
+                
+                setTimeout(() => {
+                    botao.textContent = textoOriginal;
+                    botao.style.backgroundColor = '';
+                    botao.style.color = '';
+                }, 1500);
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
